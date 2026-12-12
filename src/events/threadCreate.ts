@@ -1,7 +1,7 @@
 import { ChannelType, ThreadChannel, userMention } from "discord.js";
 import { BotEvent } from "../types";
 import { ForumChannel } from "discord.js";
-import { missingInfoMessage } from "../functions";
+import { missingInfoMessage } from "../bugReport";
 import pRetry from "p-retry";
 
 const event: BotEvent = {

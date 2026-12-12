@@ -1,5 +1,6 @@
 import { Interaction } from "discord.js";
 import { BotEvent } from "../types";
+import { handleBugReportButton, handleBugReportForm } from "../bugReport";
 
 const event : BotEvent = {
     name: "interactionCreate",
@@ -34,6 +35,10 @@ const event : BotEvent = {
             } catch (error) {
                 console.error(error);
             }
+        } else if (interaction.isButton()) {
+            handleBugReportButton(interaction).catch(console.error)
+        } else if (interaction.isModalSubmit()) {
+            handleBugReportForm(interaction).catch(console.error)
         }
     }
 }

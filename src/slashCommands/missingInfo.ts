@@ -1,6 +1,6 @@
 import { SlashCommandBuilder } from "discord.js";
 import { SlashCommand } from "../types";
-import { missingInfoMessage } from "../functions";
+import { missingInfoMessage } from "../bugReport";
 
 const QuestionsCommand : SlashCommand = {
     cooldown: 300,
@@ -13,7 +13,7 @@ const QuestionsCommand : SlashCommand = {
             .setRequired(true)
         ),
 	execute: interaction => {
-        const target = interaction.options.getUser('user')
+        const target = interaction.options.getUser('user', true)
 		interaction.reply(missingInfoMessage(target));
 	}
 };
