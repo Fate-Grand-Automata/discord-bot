@@ -138,7 +138,7 @@ const recordingChoices = (selectedId?: string) => {
 const fgaRecorderSteps = [
     "Go to **More Options → Advanced** and enable **Debug mode** and **Record Screen**.",
     "Start FGA and let it run until the problem happens, then press Stop.",
-    "FGA saves a `record-YYYY-MM-DD-HH-mm-ss.mp4` file in the folder shown in **More Options → Storage → Folder**."
+    "FGA saves a `record-<date>-<time>.mp4` video in the folder shown in **More Options → Storage → Folder**."
 ]
 
 const sharingInstructions = [
