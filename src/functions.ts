@@ -1,6 +1,6 @@
 import chalk from "chalk"
 import delay from "delay"
-import { GuildMember, PermissionFlagsBits, PermissionResolvable, TextChannel } from "discord.js"
+import { ActionRowBuilder, BaseMessageOptions, ButtonBuilder, ButtonStyle, GuildMember, PermissionFlagsBits, PermissionResolvable, TextChannel } from "discord.js"
 
 type colorType = "text" | "variable" | "error"
 
@@ -38,21 +38,47 @@ export const sendTimedMessage = (message: string, channel: TextChannel, duration
     return
 }
 
-export const missingInfoMessage = (user: any) => `
-${user} we'll need some information before we can help you:
+const troubleshootingUrl = "https://github.com/Fate-Grand-Automata/FGA/wiki/Troubleshooting"
+const shizukuVideoUrl = "https://youtu.be/X3xHAr5Lg8Y"
+const emulatorUrl = "https://github.com/Fate-Grand-Automata/FGA/wiki/Running-on-Emulators"
 
-1. Which FGA Version are you using? (Can be found in the app's starting screen at the top)
-2. Are you using the Playstore or Github app version?
-3. What's your device model or emulator version?
-4. What's your Android version?
-5. Did you change any Fine-Tune settings? (Similarity, wait times, ...) If yes, what did you change?
-6. If the problems happens in FGO, record a video:
-  - On Android 12 or below, go to More Options -> Advanced and enable Debug mode and Record Screen.
-    
-    Your FGA directory will contain a record-YYYY-MM-DD-HH-mm-ss.mp4 file after you've pressed the Stop button. You probably have to upload it to Youtube or streamable.com to share it here.
-  - On Android 13 or above, either:
-    - Run FGA with Shizuku and then enable Debug mode and Record Screen as described above. Video guide: https://youtu.be/X3xHAr5Lg8Y
-    - Run FGA on an emulator (https://github.com/Fate-Grand-Automata/FGA/wiki/Running-on-Emulators) and record it with your PC's screen recorder.
+/**
+ * Builds the message asking a user for the details needed to investigate their problem.
+ * Links are wrapped in `<>` so that Discord doesn't add a preview for each of them.
+ */
+export const missingInfoMessage = (user: any): BaseMessageOptions => {
+    const content = [
+        `${user} we'll need some information before we can help you. Skip anything you've already answered.`,
+        `Your problem might already be covered in the [Troubleshooting guide](<${troubleshootingUrl}>).`,
+        "",
+        "1. Which FGA version are you using, and is it from the Play Store or GitHub? (The version is at the top of the app's starting screen)",
+        "2. What's your device model or emulator version?",
+        "3. What's your Android version?",
+        "4. Are you using Shizuku?",
+        "5. What were you using FGA for (Battle, Lottery, Gift Box, ...), what did you expect to happen, and what did FGA do instead?",
+        "6. Did you change any Fine-Tune settings? (Similarity, wait times, ...) If yes, what did you change?",
+        "7. For Battle problems, open the battle config, tap the menu in the top right, choose **Export** and attach the `.fga` file.",
+        "8. If the problem happens in FGO, record a video as described below.",
+        "### Recording on Android 12 or below",
+        "Go to **More Options → Advanced** and enable **Debug mode** and **Record Screen**.",
+        "### Recording on Android 13 or above",
+        "Either:",
+        `- Run FGA with Shizuku ([video guide](<${shizukuVideoUrl}>)), then go to **More Options → Advanced** and enable **Debug mode** and **Record Screen**.`,
+        `- Run FGA on an [emulator](<${emulatorUrl}>) and record it with your PC's screen recorder.`,
+        "### Sharing the recording",
+        "FGA's recorder saves a `record-YYYY-MM-DD-HH-mm-ss.mp4` file in your FGA folder after you've pressed the Stop button. You probably have to upload the video to YouTube or streamable.com to share it here.",
+        "### Can't record?",
+        "Then at least post screenshots of the problematic areas."
+    ].join("\n")
 
-    If neither works for you, then at least post screenshots of the problematic areas.
-`
+    const links = new ActionRowBuilder<ButtonBuilder>().addComponents(
+        new ButtonBuilder().setStyle(ButtonStyle.Link).setLabel("Troubleshooting guide").setURL(troubleshootingUrl),
+        new ButtonBuilder().setStyle(ButtonStyle.Link).setLabel("Shizuku video").setURL(shizukuVideoUrl),
+        new ButtonBuilder().setStyle(ButtonStyle.Link).setLabel("Emulator guide").setURL(emulatorUrl)
+    )
+
+    return {
+        content,
+        components: [links]
+    }
+}
